@@ -1,5 +1,6 @@
 // Wiring: button/list clicks, back-button reload, scroll reveal.
-pl.addEventListener('click',e=>{if(P[cur].all&&zoomGo){e.preventDefault();zoomGo(pl.getAttribute('href'))}});
+// plain click zooms into the laptop; ctrl/cmd/shift+click keep the browser's own behaviour (new tab/window)
+pl.addEventListener('click',e=>{if(zoomGo&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)){e.preventDefault();zoomGo(pl.getAttribute('href'))}});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()}); // coming back via the browser's back button
 // clicking the list jumps to that project
 plist.addEventListener('click',e=>{
