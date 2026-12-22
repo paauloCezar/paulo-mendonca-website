@@ -14,6 +14,8 @@ function drawLoader(c,W,H){
   c.save();c.beginPath();c.rect(0,top,W,H-top);c.clip();
   c.strokeStyle='rgba(255,61,139,.07)';c.lineWidth=14;
   for(let x=-H;x<W+H;x+=56){c.beginPath();c.moveTo(x,top);c.lineTo(x+H,top+H);c.stroke()}
+  // narrow viewports only see the middle of the screen at the end of the zoom: shrink the loader so it fits
+  const fit=Math.min(1,innerWidth/innerHeight);c.save();c.translate(W/2,cy);c.scale(fit,fit);c.translate(-W/2,-cy);
   c.textBaseline='middle';c.textAlign='left';
   const label='LOADING'; // always in English
   c.font="700 46px 'JetBrains Mono',monospace";if('letterSpacing' in c)c.letterSpacing='8px';
@@ -28,6 +30,7 @@ function drawLoader(c,W,H){
   const g=c.createLinearGradient(bx,0,bx+600,0);g.addColorStop(0,'#FFD400');g.addColorStop(1,'#FF3D8B');
   c.fillStyle=g;c.beginPath();c.roundRect?c.roundRect(bx,by,Math.max(18,600*loadP),18,9):c.rect(bx,by,600*loadP,18);c.fill();
   c.fillStyle='#A0A4AE';c.font="500 22px 'JetBrains Mono',monospace";c.textAlign='center';c.fillText(Math.round(loadP*100)+'%',W/2,by+54);
+  c.restore();
   if(loadShut>0){ // shutter: two halves close from the top and bottom of the screen, pink seam in the middle
     const h=(H-top)/2*loadShut;c.fillStyle='#14161B';c.fillRect(0,top,W,h);c.fillRect(0,H-h,W,h);
     c.fillStyle='#FF3D8B';c.fillRect(W/2*(1-loadShut),cy-2,W*loadShut,4);
@@ -92,7 +95,7 @@ function initLaptop(){
   const key=new THREE.DirectionalLight(0xffffff,.8);key.position.set(2,4,3);scene.add(key);
   const pink=new THREE.PointLight(0xff3d8b,1.3,14);pink.position.set(-3.5,2,3);scene.add(pink);
   const yel=new THREE.PointLight(0xffd400,.9,14);yel.position.set(3.5,1,-2);scene.add(yel);
-  const W=3.4,D=2.3,BH=.1,LH=2.15,LT=.07;
+  const W=3.4,D=2.3,BH=.1,LH=2.15,LT=.07,LID_OPEN=-.2;
   const shakeG=new THREE.Group();scene.add(shakeG);
   grp=new THREE.Group();shakeG.add(grp);
   const metal=new THREE.MeshStandardMaterial({color:0x3a3e48,metalness:.6,roughness:.4});
@@ -119,7 +122,8 @@ function initLaptop(){
     gsap.timeline()
       .to(shakeG.position,{y:-.05,duration:.08,ease:'power2.out'},0).to(shakeG.rotation,{x:.02,duration:.08,ease:'power2.out'},0)
       .to(shakeG.position,{y:0,duration:.3,ease:'back.out(2.5)'},.08).to(shakeG.rotation,{x:0,duration:.3,ease:'back.out(2.5)'},.08)};
-  // fly the camera into the screen (canvas grows to full viewport), fade out, then go to the other page
+  // fly the camera into the screen (canvas grows to full viewport), fade out, then go to `url`
+  // used by every project (button and click on the laptop); same tab, a popup this late would be blocked
   let leaving=false;
   zoomGo=url=>{
     if(leaving)return;leaving=true;
@@ -134,13 +138,15 @@ function initLaptop(){
     const stop=e=>e.preventDefault();
     ['wheel','touchmove'].forEach(ev=>addEventListener(ev,stop,{passive:false}));
     addEventListener('keydown',e=>{if([' ','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key))e.preventDefault()});
-    scene.updateMatrixWorld(true);
+    // first project: the lid may still be opening. Aim at the open screen and finish opening it on the way in
+    lid.rotation.x=LID_OPEN;scene.updateMatrixWorld(true);
     const target=new THREE.Vector3(),n=new THREE.Vector3();scr.getWorldPosition(target);scr.getWorldDirection(n);
+    lid.rotation.x=pose.lx;if(pose.lx!==LID_OPEN)gsap.to(lid.rotation,{x:LID_OPEN,duration:.9,ease:'power2.out'});
     const end=target.clone().add(n.multiplyScalar(2.9)),from=cam.position.clone(),look0=new THREE.Vector3(0,.8,0),look=new THREE.Vector3();
     const r=cv.getBoundingClientRect(),o={t:0};
     cv.style.cssText+=';position:fixed;z-index:98;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
     const ZOOM=2.3;
-    loadP=0;loadShut=0;drawScreen();
+    pw.classList.add('zoom');loadP=0;loadShut=0;drawScreen();
     const lp={p:0},sh={v:0};
     gsap.to(lp,{p:1,duration:ZOOM,ease:'none',onUpdate:()=>{loadP=lp.p;drawScreen()},onComplete:()=>{
       gsap.to(sh,{v:1,duration:.55,ease:'power2.inOut',onUpdate:()=>{loadShut=sh.v;drawScreen()},onComplete:()=>{location.href=url}})}});
@@ -166,7 +172,7 @@ function initLaptop(){
     const zoomed=target.clone().add(n.multiplyScalar(2.9)),homeZ=nb.clientWidth/nb.clientHeight<1.1?9:7,home=new THREE.Vector3(0,1.9,homeZ);
     const look0=new THREE.Vector3(0,.8,0),look=new THREE.Vector3(),r=nb.getBoundingClientRect(),o={t:1},lp={p:0},BACK=2.3-1;
     cv.style.cssText+=';position:fixed;z-index:98;left:0;top:0;width:100vw;height:100vh';
-    loadP=0;drawScreen();
+    pw.classList.add('zoom');loadP=0;drawScreen();
     gsap.to(lp,{p:1,duration:BACK,ease:'none',onUpdate:()=>{loadP=lp.p;drawScreen()}});
     gsap.to(o,{t:0,duration:BACK,ease:'power3.inOut',onUpdate:()=>{
       const k=o.t,L=r.left*(1-k),T=r.top*(1-k),W=r.width+(innerWidth-r.width)*k,H=r.height+(innerHeight-r.height)*k;
@@ -175,7 +181,7 @@ function initLaptop(){
       cam.position.lerpVectors(home,zoomed,k);look.lerpVectors(look0,target,k);cam.lookAt(look);cam.updateProjectionMatrix()},
       onComplete:()=>{
         ['wheel','touchmove'].forEach(ev=>removeEventListener(ev,stop));
-        ['position','z-index','left','top','width','height'].forEach(pr=>cv.style.removeProperty(pr));
+        ['position','z-index','left','top','width','height'].forEach(pr=>cv.style.removeProperty(pr));pw.classList.remove('zoom');
         loadP=null;loadShut=0;leaving=false;size();cam.position.set(0,1.9,cam.position.z);cam.lookAt(look0);drawScreen()}});
   }
   drawScreen();document.fonts&&document.fonts.ready.then(drawScreen);
@@ -184,16 +190,16 @@ function initLaptop(){
   new ResizeObserver(size).observe(nb);size();
   let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(nb);
   gsap.ticker.add(()=>{if(vis)R.render(scene,cam)});
-  cv.addEventListener('click',()=>{if(P[cur].all)zoomGo('projetos.html');else if(P[cur].repo)window.open(P[cur].repo,'_blank','noopener')});
+  cv.addEventListener('click',()=>zoomGo(P[cur].l));
   gsap.registerPlugin(ScrollTrigger);
   const upd=s=>setIdx(Math.min(P.length-1,Math.floor(s.progress*P.length)));
   if(reduce){
-    lid.rotation.x=-.2;grp.rotation.y=-.2;
+    lid.rotation.x=LID_OPEN;grp.rotation.y=-.2;
     st=ScrollTrigger.create({trigger:pw,start:'top 96px',end:'bottom bottom',onUpdate:upd});
   }else{
     lid.rotation.x=Math.PI/2;grp.rotation.y=-.4;grp.rotation.x=.06;
     const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:pw,start:'top 96px',end:'bottom bottom',scrub:1.2,onUpdate:upd}});
-    tl.to(lid.rotation,{x:-.2,duration:.14,ease:'power2.out'},0)
+    tl.to(lid.rotation,{x:LID_OPEN,duration:.14,ease:'power2.out'},0)
       .to(grp.rotation,{y:-.15,x:0,duration:.34},0) // gentle turn: about 0.6 rad from start to end
       .to(grp.rotation,{y:.05,duration:.33},.34)
       .to(grp.rotation,{y:.22,duration:.33},.67)
