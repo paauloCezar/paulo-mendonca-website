@@ -2,7 +2,7 @@
 const lines=[
 '<span class="k">const</span> paulo = {',
 '  nome: <span class="s">"Paulo Cézar"</span>,',
-'  stack: [<span class="s">"JavaScript"</span>],',
+'  stack: [<span class="s">"Java"</span>],',
 '  cafe: <span class="k">true</span>,',
 '};','',
 '<span class="c">// bora trabalhar juntos?</span>',
