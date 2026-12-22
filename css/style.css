@@ -42,7 +42,7 @@ h2{font-size:clamp(44px,6vw,88px);letter-spacing:-.03em;line-height:1}
 .chip{padding:12px 20px;border:1px solid var(--line);background:var(--panel);border-radius:10px;font:500 15px 'JetBrains Mono',monospace;transition:.2s}
 .chip.main{background:var(--pink);border-color:var(--pink);color:#14161B;font-size:19px;padding:12px 28px;font-weight:700}
 .chip:hover{border-color:var(--pink);color:var(--pink);transform:translateY(-3px)}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 32px}
 .groups h3{color:var(--muted);font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
 /* notebook */
 .pwrap{height:calc(100vh * 4)}
@@ -71,7 +71,7 @@ h2{font-size:clamp(44px,6vw,88px);letter-spacing:-.03em;line-height:1}
 /* exp */
 .job{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
 .job .d{color:var(--yellow);font:14px 'JetBrains Mono',monospace}
-.job h3{font-size:26px;margin-bottom:8px}.job ul{list-style:none;color:var(--muted);line-height:1.6;max-width:600px}.job li{position:relative;padding-left:20px;margin-top:12px}.job li:before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--pink)}.job b{color:var(--text)}.job p{color:var(--muted);line-height:1.6;max-width:600px}
+.job h3{font-size:26px;margin-bottom:8px}.job p{color:var(--muted);line-height:1.6;max-width:600px}
 /* contact gradient */
 .talk{border-top:0;margin:48px 80px;padding:80px;border-radius:28px;background:linear-gradient(120deg,var(--pink),var(--yellow));color:#14161B;overflow:hidden}
 .talk h2{font-size:clamp(52px,8vw,120px)}
