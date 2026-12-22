@@ -4,6 +4,8 @@ const gh=document.getElementById('gh');
 const GH='00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000020000000000000000000000000000000000000000000000100000000001000000000000000000000000000000000000000000000000000000000000000000000010000000100000001000100000000141100000000010000000000402001000000240001001';
 const draw=s=>gh.innerHTML=[...s].map(n=>`<i class="${n>0?'l'+n:''}"></i>`).join('');
 draw(GH);
+// on small screens the grid scrolls sideways: start at the most recent weeks
+gh.parentElement.scrollLeft=gh.parentElement.scrollWidth;
 // live data: refresh on every page load (falls back to the snapshot above if offline / rate-limited)
 fetch('https://github-contributions-api.jogruber.de/v4/paauloCezar?y=last').then(r=>r.ok?r.json():Promise.reject()).then(j=>{
   const days=j.contributions;if(!days||!days.length)return;

@@ -14,11 +14,13 @@ main{padding:48px 80px 96px;position:relative;overflow:hidden}
 .num{color:var(--yellow);font:500 18px 'JetBrains Mono',monospace}
 h1{font-size:clamp(44px,7vw,96px);letter-spacing:-.03em;line-height:1}
 .sub{color:var(--muted);font-size:18px;max-width:560px;margin:16px 0 48px;line-height:1.5}
-.sym{position:absolute;right:4%;top:20px;font:500 220px 'JetBrains Mono',monospace;color:var(--pink);opacity:.07;pointer-events:none}
+.sym{position:absolute;right:4%;top:20px;font:500 220px 'JetBrains Mono',monospace;color:var(--pink);opacity:.07;pointer-events:none;white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;position:relative}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:.2s}
 .card:hover{border-color:var(--pink);transform:translateY(-4px)}
-.top{display:flex;justify-content:space-between;align-items:center;font:12px 'JetBrains Mono',monospace;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px 'JetBrains Mono',monospace;color:var(--muted)}
+.top span{white-space:nowrap}.top span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .live{display:flex;align-items:center;gap:8px;color:var(--g3)}
 .live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g3)}
 .card h2{font-size:30px;letter-spacing:-.02em}
@@ -27,7 +29,7 @@ h1{font-size:clamp(44px,7vw,96px);letter-spacing:-.03em;line-height:1}
 .tags span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:12px 'JetBrains Mono',monospace;color:var(--muted)}
 .open{align-self:flex-start;padding:12px 22px;border-radius:999px;background:var(--yellow);color:#14161B;font-weight:700;transition:.2s}
 .open:hover{background:var(--pink);color:#fff}
-@media(max-width:900px){nav,main{padding-left:24px;padding-right:24px}}
+@media(max-width:900px){nav,main{padding-left:24px;padding-right:24px}nav{padding-top:14px;padding-bottom:14px}.sym{font-size:120px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}}
 
 .thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--bg)}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}

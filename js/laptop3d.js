@@ -96,6 +96,7 @@ function initLaptop(){
   const pink=new THREE.PointLight(0xff3d8b,1.3,14);pink.position.set(-3.5,2,3);scene.add(pink);
   const yel=new THREE.PointLight(0xffd400,.9,14);yel.position.set(3.5,1,-2);scene.add(yel);
   const W=3.4,D=2.3,BH=.1,LH=2.15,LT=.07,LID_OPEN=-.2;
+  const camZ=aspect=>aspect<1.1?8:7; // step back on narrow screens so the laptop fits
   const shakeG=new THREE.Group();scene.add(shakeG);
   grp=new THREE.Group();shakeG.add(grp);
   const metal=new THREE.MeshStandardMaterial({color:0x3a3e48,metalness:.6,roughness:.4});
@@ -169,7 +170,7 @@ function initLaptop(){
     ['wheel','touchmove'].forEach(ev=>addEventListener(ev,stop,{passive:false}));
     scene.updateMatrixWorld(true);
     const target=new THREE.Vector3(),n=new THREE.Vector3();scr.getWorldPosition(target);scr.getWorldDirection(n);
-    const zoomed=target.clone().add(n.multiplyScalar(2.9)),homeZ=nb.clientWidth/nb.clientHeight<1.1?9:7,home=new THREE.Vector3(0,1.9,homeZ);
+    const zoomed=target.clone().add(n.multiplyScalar(2.9)),homeZ=camZ(nb.clientWidth/nb.clientHeight),home=new THREE.Vector3(0,1.9,homeZ);
     const look0=new THREE.Vector3(0,.8,0),look=new THREE.Vector3(),r=nb.getBoundingClientRect(),o={t:1},lp={p:0},BACK=2.3-1;
     cv.style.cssText+=';position:fixed;z-index:98;left:0;top:0;width:100vw;height:100vh';
     pw.classList.add('zoom');loadP=0;drawScreen();
@@ -186,7 +187,7 @@ function initLaptop(){
   }
   drawScreen();document.fonts&&document.fonts.ready.then(drawScreen);
   grp.position.y=-.2;
-  function size(){if(leaving)return;const w=nb.clientWidth,h=nb.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.1?9:7;cam.updateProjectionMatrix()}
+  function size(){if(leaving)return;const w=nb.clientWidth,h=nb.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=camZ(w/h);cam.updateProjectionMatrix()}
   new ResizeObserver(size).observe(nb);size();
   let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(nb);
   gsap.ticker.add(()=>{if(vis)R.render(scene,cam)});
