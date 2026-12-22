@@ -3,12 +3,12 @@
 const PROJECTS=[
   {name:'WestSystem',shot:'westsystem',live:true,url:'https://2cca42af.westsystem.pages.dev',repo:'https://github.com/paauloCezar/westsystem',label:'2cca42af.westsystem.pages.dev',tags:['HTML','CSS','JavaScript'],
    d:{pt:'Landing page da minha empresa de soluções digitais sob medida, com contato direto pelo WhatsApp.',en:'Landing page for my custom digital solutions company, with direct WhatsApp contact.'}},
-  {name:'Acervo',shot:'acervo',live:true,url:'https://p26-2b-a8e8-1049-96b9-da17.pages.dev',repo:'',label:'p26-2b-a8e8-1049-96b9-da17.pages.dev',tags:['JavaScript','Discord OAuth','Cloudflare'],
-   d:{pt:'Acervo de citações e notas de leitura: guarde trechos de livros, artigos e palestras e escreva sua reflexão na margem. Login com Discord e dados na Cloudflare.',en:'Quotes and reading-notes library: save passages from books, articles and talks and write your reflection in the margin. Discord login and data on Cloudflare.'}},
+  {name:'Acervo de Notas',shot:'acervo',live:true,url:'https://p26-2b-a8e8-1049-96b9-da17.pages.dev',repo:'',label:'p26-2b-a8e8-1049-96b9-da17.pages.dev',tags:['JavaScript','Discord OAuth','Cloudflare'],
+   d:{pt:'Aplicação de notas de leitura com cerca de 8 agentes de IA, exportação de notas e recurso para ouvi-las. Login com Discord (OAuth), acesso à comunidade no Discord e dados na Cloudflare.',en:'Reading-notes app with about 8 AI agents, note export and a feature to listen to notes. Discord login (OAuth), access to the Discord community and data on Cloudflare.'}},
   {name:'ERP Controle de Estoque',shot:'erp',live:false,url:'',repo:'https://github.com/paauloCezar/ERP-controle-de-estoque',label:'github.com/paauloCezar/ERP-controle-de-estoque',tags:['HTML','CSS','JavaScript'],
    d:{pt:'Sistema de ERP e estoque automotivo feito para a faculdade: login, cadastro sem duplicidade, código sequencial e consulta de estoque.',en:'Automotive ERP and stock system built for college: login, duplicate-free registration, sequential codes and stock lookup.'}},
   {name:'OAuth Login Lab',shot:'oauth',live:true,url:'https://oauth-login-lab.pages.dev',repo:'https://github.com/paauloCezar/oauth-login-lab',label:'oauth-login-lab.pages.dev',tags:['JavaScript','HTML','Cloudflare'],
-   d:{pt:'Laboratório de login federado (Google e GitHub OAuth/OIDC) no Cloudflare Pages, com Functions, banco D1 e CI no GitHub Actions.',en:'Federated login lab (Google and GitHub OAuth/OIDC) on Cloudflare Pages, with Functions, a D1 database and CI on GitHub Actions.'}}
+   d:{pt:'Login federado com Google (OIDC) e GitHub (OAuth 2.0) no Cloudflare Pages com Functions, usando PKCE. Banco D1 (SQLite), CI com GitHub Actions e revisão de PR assistida por IA.',en:'Federated login with Google (OIDC) and GitHub (OAuth 2.0) on Cloudflare Pages with Functions, using PKCE. D1 database (SQLite), CI with GitHub Actions and AI-assisted PR review.'}}
 ];
 const T={
  pt:{back:'← Voltar',title:'Todos os projetos',sub:'Tudo o que eu já fiz e coloquei no ar na minha VPS, num só lugar.',live:'no ar',repoOnly:'código aberto',open:'Abrir projeto ↗',code:'Ver código ↗'},
