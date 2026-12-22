@@ -1,7 +1,7 @@
 // Hero code window: types itself on load.
 const lines=[
 '<span class="k">const</span> paulo = {',
-'  nome: <span class="s">"Paulo Cezar"</span>,',
+'  nome: <span class="s">"Paulo Cézar"</span>,',
 '  stack: [<span class="s">"Java"</span>],',
 '  cafe: <span class="k">true</span>,',
 '};','',
