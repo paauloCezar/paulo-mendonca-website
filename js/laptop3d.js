@@ -188,15 +188,15 @@ function initLaptop(){
   gsap.registerPlugin(ScrollTrigger);
   const upd=s=>setIdx(Math.min(P.length-1,Math.floor(s.progress*P.length)));
   if(reduce){
-    lid.rotation.x=-.2;grp.rotation.y=-.35;
+    lid.rotation.x=-.2;grp.rotation.y=-.2;
     st=ScrollTrigger.create({trigger:pw,start:'top 96px',end:'bottom bottom',onUpdate:upd});
   }else{
-    lid.rotation.x=Math.PI/2;grp.rotation.y=-.9;grp.rotation.x=.1;
-    const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:pw,start:'top 96px',end:'bottom bottom',scrub:.8,onUpdate:upd}});
+    lid.rotation.x=Math.PI/2;grp.rotation.y=-.4;grp.rotation.x=.06;
+    const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:pw,start:'top 96px',end:'bottom bottom',scrub:1.2,onUpdate:upd}});
     tl.to(lid.rotation,{x:-.2,duration:.14,ease:'power2.out'},0)
-      .to(grp.rotation,{y:-.3,x:0,duration:.34},0)
-      .to(grp.rotation,{y:.2,duration:.33},.34)
-      .to(grp.rotation,{y:.55,duration:.33},.67)
+      .to(grp.rotation,{y:-.15,x:0,duration:.34},0) // gentle turn: about 0.6 rad from start to end
+      .to(grp.rotation,{y:.05,duration:.33},.34)
+      .to(grp.rotation,{y:.22,duration:.33},.67)
       .to(grp.position,{y:.05,duration:.5},0)
       .to(grp.position,{y:-.2,duration:.5},.5);
     st=tl.scrollTrigger;tlRef=tl;
